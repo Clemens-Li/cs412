@@ -1,13 +1,11 @@
 ''' Clemens Li | cl750@bu.edu | Models (Profile, BudgetType, Group, Membership, Transaction) '''
 from django.contrib.auth.models import User
 from django.db import models
-from django.urls import reverse
-from django.conf import settings
 
 # Create your models here.
 class Profile(models.Model):
     ''' The data for a Profile instance '''
-    user = models.OnetoOneField(User, on_delete=models.CASCADE, related_name="profile") # One to ONe Field is better than FK imo
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="project_profile") # One to ONe Field is better than FK imo; had to name it project_profile bc of the insta conflict
     display_name = models.CharField(max_length=100, blank=True)
     join_date = models.DateTimeField(auto_now_add=True) # Avoid update per save
     profile_picture = models.ImageField(blank=True)
@@ -20,7 +18,13 @@ class Group(models.Model):
     ''' The data for a Group instance '''
     name = models.CharField(max_length=100, blank=False)
     join_date = models.DateTimeField(auto_now_add=True) # Avoid update per save
-    budget_type = models.CharField(max_length=100, blank=False) # Changed Budget Type from a model to a field for simplicity
+    budget_type = models.CharField(
+        max_length=30,
+        choices=[ # format is (value, label)
+            ("Spending limit", "Spending limit"), # For ceiling bound
+            ("Savings goal", "Savings goal") # For floor bound
+        ]
+    ) # Changed Budget Type from a model to a field for simplicity
     budget_goal = models.DecimalField(max_digits=11, decimal_places=2)
     streak = models.PositiveIntegerField(default=0)
     progress = models.DecimalField(max_digits=11, decimal_places=2)
