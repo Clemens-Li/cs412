@@ -1,0 +1,18 @@
+<!-- Clemens Li | cl750@bu.edu | Transaction Detail Page -->
+{% extends "project/base.html"}
+
+{% block content %}
+    <a href="{% url 'transaction_list' %}">Back to My Transactions</a>
+    <h1>{{ transaction.name }}</h1>
+    <p>Amount: ${{ transaction.name }}</p>
+    <p>Date: {{ transaction.date_purchased }}</p>
+    <p>Category: {{ transaction.get_transaction_category_display }}</p> <!-- get_transaction_category_display is from Django because it used choices-->
+    <p>Type:
+        {% if transaction.is_payment %}
+            Payment
+        {% else %}
+            Deposit
+        {% endif %}
+    </p>
+    <p>Private: {{ transaction.is_private }}</p>
+{% endblock %}

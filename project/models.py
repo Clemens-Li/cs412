@@ -1,4 +1,4 @@
-''' Clemens Li | cl750@bu.edu | Models (Profile, BudgetType, Group, Membership, Transaction) '''
+''' Clemens Li | cl750@bu.edu | Models (Profile, Group, Membership, Transaction) '''
 from django.contrib.auth.models import User
 from django.db import models
 from decimal import Decimal # for calculation
@@ -53,7 +53,7 @@ class Membership(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="memberships") # so I can reverse access as user.memberships.all() or user__memberships__group or somethign
     group = models.ForeignKey(Group, on_delete=models.CASCADE)
     join_date = models.DateTimeField(auto_now_add=True) # on creation so not whenever a membership is saved
-    contribution = models.DecimalField(max_digits=11, decimal_places=2)
+    contribution = models.DecimalField(max_digits=11, decimal_places=2) # Should be good unless you're like a trillionaire or something, which in that case why are you using this
 
     def contribution_sum(self): # will use this to update contribution field constantly through view
         ''' A helper function to calculate the total net contribution of a User to a Group '''
@@ -80,7 +80,7 @@ class Transaction(models.Model):
     ''' The data for a Transaction instance '''
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=100, blank=False, default="") # migrations problem, so I had to add a default
-    amount = models.DecimalField(max_digits=11, decimal_places=2) # Should be good unless your transaction is like a company or something, which in that case why are you using this
+    amount = models.DecimalField(max_digits=11, decimal_places=2) # Can be any sign, I'll normalize with save() so it's still right
     date_purchased = models.DateField() # user adds this date, so not auto
     transaction_category = models.CharField(
         max_length=30,
@@ -95,7 +95,14 @@ class Transaction(models.Model):
     is_payment = models.BooleanField(default=True) # Either a payment or a deposit; keep amount absolute positive right now and then i'll make it negative based off this boolean in view
     is_private = models.BooleanField(default=False)
 
+    def save(self, *args, **kwargs):
+        ''' Defines behavior upon the saving of a Transaction instance '''
+        self.amount = abs(self.amount) # normalize all payments to absolute value
+        if self.is_payment:
+            self.amount = -self.amount # Then change payments to negative
+        super().save(*args, **kwargs)
+
     def __str__(self):
         ''' Text representation of a Transaction '''
         placeholder = "Purchase" if self.is_payment else "Deposit"
-        return f"{self.user} | {placeholder} of ${self.amount}"
+        return f"{self.user} | {self.transaction_category} | {placeholder} of ${self.amount}"

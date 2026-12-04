@@ -1,0 +1,20 @@
+<!-- Clemens Li | cl750@bu.edu | Group Detail page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <h1>{{ group.name }}</h1>
+    <p>{{ group.budget_type }} goal: {{ group.budget_goal }}</p>
+    <p>Progress: {{ group.progress_sum }}</p>
+
+    <ul>
+    {% for transaction in transactions %}
+        <li>{{ transaction.date_purchased }} — {{ transaction.name }} — ${{ transaction.amount }} | {{ transaction.user.project_profile.display_name|default:transaction.user.username }}</li> <!-- just in case there's no display name -->
+    {% empty %}
+        {% if group.budget_type == "Spending Limit" %}
+            <p>No payments yet.</p>
+        {% else %}
+            <p>No deposits yet.</p>
+        {% endif %}
+    {% endfor %}
+    </ul>
+{% endblock %}

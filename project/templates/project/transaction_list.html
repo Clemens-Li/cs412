@@ -1,0 +1,19 @@
+<!-- Clemens Li | cl750@bu.edu | Transaction List Page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <h1>My Transactions</h1>
+    <a href="{% url 'create_transaction' %}">Add Transaction</a>
+
+    <ul> <!-- Show all transactions -->
+        {% for transaction in transactions %}
+            <li>
+                <a href="{% url 'transaction' transaction.pk %}"> <!-- Leads to Transaction detail -->
+                    {{ transaction.name }} | ${{ transaction.amount }} | {{ transaction.date_purchased }}
+                </a>
+            </li>
+        {% empty %}
+            <li>No transactions yet</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

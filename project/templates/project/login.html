@@ -1,0 +1,13 @@
+<!-- Clemens Li | cl750@bu.edu | Login page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <h1>Log In</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}"> <!-- Preserves original destination -->
+        <button type="submit">Log In</button>
+    </form>
+    <a href="{% url 'signup' %}">Don't have an account yet? Sign up</a>
+{% endblock %}

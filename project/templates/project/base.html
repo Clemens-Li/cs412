@@ -1,0 +1,33 @@
+<!-- Clemens Li | cl750@bu.edu | Base HTML page for future template customization -->
+{% load static %}
+<html>
+    <head>
+        <title>Budget Tracker</title>
+        <link rel="stylesheet" href="{% static 'styles.css' %}">
+    </head>
+    <body>
+        <header>
+            <h1>Budget Tracker</h1> <!-- Header -->
+        </header>
+        <main>
+            {% block content %} <!-- Actual content -->
+            {% endblock %}
+        </main>
+        <footer>
+            <nav>
+                {% if user.is_authenticated %}
+                    <h1>Signed in as {{ user.username }}</h1>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log Out</button>
+                    </form>
+                    <a href="{% url 'group_list' %}">All Groups</a> |
+                    <a href="{% url 'transaction_list' %}">My Transactions</a> |
+                    <a href="{% url 'create_transaction' %}">Add a Transaction</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Log In</a>
+                {% endif %}
+            </nav>
+        </footer>
+    </body>
+</html>
