@@ -1552,17 +1552,6 @@ nav a.button:focus-visible {
     font-size: 0.95rem;
 }
 
-.my-profile-badge {
-    flex: 0 0 auto;
-    margin-left: auto;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid rgba(255, 235, 198, 0.28);
-    border-radius: 999px;
-    color: var(--pearl-beige);
-    font-size: 0.78rem;
-    font-weight: 750;
-}
-
 .my-profile-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
@@ -1674,11 +1663,11 @@ nav a.button:focus-visible {
 @media (max-width: 680px) {
     .my-profile-hero {
         flex-wrap: wrap;
+        padding-top: 4.5rem;
     }
 
-    .my-profile-badge {
-        margin-left: calc(clamp(5rem, 13vw, 7rem) + 1.35rem);
-        margin-top: -1rem;
+    .my-profile-heading {
+        padding-right: 0;
     }
 
     .my-profile-content {
@@ -1707,10 +1696,6 @@ nav a.button:focus-visible {
     .my-profile-heading {
         flex: 1;
     }
-
-    .my-profile-badge {
-        margin: 0;
-    }
 }
 /* End AI-Edited Frontend-Only Styling: self profile page */
 
@@ -1721,7 +1706,8 @@ nav a.button:focus-visible {
     justify-content: center;
     gap: 0.45rem;
     padding: 0.55rem 0.75rem;
-    border: 1px solid rgba(255, 235, 198, 0.28);
+    margin-right: 0.4rem;
+    border: 0;
     border-radius: 0.7rem;
     color: var(--paper);
     font-size: 0.88rem;
@@ -1731,7 +1717,6 @@ nav a.button:focus-visible {
 }
 
 .site-account .profile-shortcut:hover {
-    border-color: rgba(255, 235, 198, 0.55);
     background: var(--stormy-teal);
 }
 
@@ -1823,3 +1808,171 @@ nav a.button:focus-visible {
     }
 }
 /* End AI-Edited Frontend-Only Styling: overlapping group member avatars */
+
+/* AI-Edited Frontend-Only Styling: top-right profile deletion button */
+.my-profile-hero {
+    position: relative;
+}
+
+.my-profile-heading {
+    padding-right: 8rem;
+}
+
+.profile-delete-button {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    border: 0;
+    border-radius: 0.7rem;
+    background: #fbe0e9;
+    color: #7d2342;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.profile-delete-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.profile-delete-button:hover {
+    background: var(--pink-mist);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+    .site-account {
+        gap: 0.65rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .my-profile-heading {
+        padding-right: 0;
+    }
+
+    .profile-delete-button {
+        top: 0.9rem;
+        right: 0.9rem;
+    }
+}
+/* End AI-Edited Frontend-Only Styling: top-right profile deletion button */
+
+/* AI-Edited Frontend-Only Styling: account deletion confirmation */
+.delete-confirm-page {
+    min-height: 65vh;
+}
+
+.delete-confirm-panel {
+    border-top: 5px solid var(--pink-mist);
+}
+
+.delete-confirm-mark {
+    font-weight: 900;
+}
+
+.delete-confirm-panel .page-eyebrow {
+    color: #a63c60;
+}
+
+.delete-confirm-panel .page-title {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+}
+
+.delete-confirm-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.6rem;
+}
+
+.delete-confirm-actions form {
+    width: auto;
+    max-width: none;
+    margin: 0;
+}
+
+.delete-confirm-icon {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.delete-confirm-actions .delete-confirm-icon {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin: 0;
+}
+
+.delete-confirm-accept {
+    background: #fbe0e9;
+    color: #7d2342;
+}
+
+.delete-confirm-accept:hover {
+    background: var(--pink-mist);
+    box-shadow: 0 5px 16px rgba(125, 35, 66, 0.16);
+    transform: translateY(-2px);
+}
+
+.delete-confirm-cancel {
+    background: #e1f1e9;
+    color: var(--stormy-teal);
+}
+
+.delete-confirm-cancel:hover {
+    background: #cce5d8;
+    box-shadow: 0 5px 16px rgba(0, 108, 103, 0.14);
+    transform: translateY(-2px);
+}
+
+.delete-confirm-icon svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+.delete-confirm-icon:focus-visible {
+    outline: 3px solid var(--amber-flame);
+    outline-offset: 3px;
+}
+
+/* End AI-Edited Frontend-Only Styling: account deletion confirmation */
+
+/* AI-Edited Frontend-Only Styling: right-align the logged-out header action */
+.site-nav-account {
+    width: auto;
+    margin: 0 0 0 auto;
+    justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+    .site-nav.site-nav-account {
+        order: 0;
+        width: auto;
+        margin: 0 0 0 auto;
+        justify-content: flex-end;
+    }
+}
+/* End AI-Edited Frontend-Only Styling: right-align the logged-out header action */

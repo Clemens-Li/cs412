@@ -25,7 +25,18 @@
                     <h1 class="page-title">{{ profile.display_name|default:profile.user.username }}</h1>
                     <p class="my-profile-username">@{{ profile.user.username }}</p>
                 </div>
-                <span class="my-profile-badge">Your profile</span>
+                <!-- AI-Edited Frontend-Only Styling: top-right account deletion icon -->
+                <a
+                    class="profile-delete-button"
+                    href="{% url 'delete_profile' %}"
+                    aria-label="Delete account"
+                    title="Delete account"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 14h11l1-14M9 7V4h6v3"></path>
+                    </svg>
+                </a>
+                <!-- End AI-Edited Frontend-Only Styling: top-right account deletion icon -->
             </header>
 
             <div class="my-profile-content">

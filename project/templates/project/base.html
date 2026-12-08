@@ -24,7 +24,7 @@
                     </nav>
                     <div class="site-account">
                         <!-- AI-Edited Frontend-Only Styling: self-profile shortcut -->
-                        <a class="profile-shortcut" href="{% url 'my_profile' %}" aria-label="My Profile">
+                        <a class="profile-shortcut" href="{% url 'profile' %}" aria-label="My Profile">
                             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                                 <circle cx="12" cy="8" r="3.5"></circle>
                                 <path d="M5.5 20c.4-3.5 3-5.5 6.5-5.5s6.1 2 6.5 5.5"></path>
@@ -38,9 +38,11 @@
                         </form>
                     </div>
                 {% else %}
-                    <nav class="site-nav" aria-label="Account navigation">
+                    <!-- AI-Edited Frontend-Only Styling: align unauthenticated header action -->
+                    <nav class="site-nav site-nav-account" aria-label="Account navigation">
                         <a href="{% url 'login' %}">Log in</a>
                     </nav>
+                    <!-- End AI-Edited Frontend-Only Styling: align unauthenticated header action -->
                 {% endif %}
             </div>
         </header>

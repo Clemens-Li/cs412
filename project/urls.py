@@ -13,7 +13,8 @@ urlpatterns = [
     path("transactions/", TransactionListView.as_view(), name="transaction_list"),
     path("transactions/<int:pk>/", TransactionDetailView.as_view(), name="transaction"),
     path("transactions/create/", CreateTransactionView.as_view(), name="create_transaction"),
-    path("my_profile/", MyProfileView.as_view(), name="my_profile"),
+    path("profile/", ProfileView.as_view(), name="profile"),
+    path("profile/delete", DeleteProfileView.as_view(), name="delete_profile"),
 
     # Authentication URLs
     path("signup/", SignUpView.as_view(template_name="project/signup.html"), name="signup"),

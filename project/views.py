@@ -1,7 +1,7 @@
 ''' Clemens Li | cl750@bu.edu | Views (GroupListView, GroupDetailView, TransactionListView, TransactionDetailView, CreateTransactionView, Authentication Views)'''
 from django.shortcuts import redirect
-from django.views.generic import CreateView, DetailView, ListView, TemplateView, View
-from django.contrib.auth import login
+from django.views.generic import CreateView, DetailView, ListView, DeleteView, TemplateView, View
+from django.contrib.auth import login, logout
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
@@ -132,12 +132,30 @@ class LeaveGroupView(ProjectLoginRequiredMixin, View):
             group.delete()
         return redirect("group_list)")
 
-class MyProfileView(ProjectLoginRequiredMixin, DetailView):
+class ProfileView(ProjectLoginRequiredMixin, DetailView):
     ''' A view template that displays the current User's profile '''
     model = Profile
-    template_name = "project/my_profile.html"
+    template_name = "project/profile.html"
     context_object_name = "profile"
 
     def get_object(self, queryset=None):
         ''' Overrides default behavior to get the profile of the current User '''
         return self.request.user.project_profile
+
+class DeleteProfileView(ProjectLoginRequiredMixin, DeleteView):
+    ''' A view that allows a User to delete its Profile + itself '''
+    model = User
+    template_name = "project/delete_profile_confirm.html"
+    success_url = reverse_lazy("login") # go back to login page after I delete
+
+    def get_object(self, queryset=None):
+        ''' Returns the User itself for deletion '''
+        return self.request.user
+
+    def form_valid(self, form):
+        ''' Defines the response behavior for a valid form submission (logout after deletion)'''
+        response = super().form_valid(form)
+        logout(self.request) # ends user session
+        return response
+
+    

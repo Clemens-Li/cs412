@@ -1,0 +1,45 @@
+<!-- Clemens Li | cl750@bu.edu | Delete Profile Confirmation Page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <!-- AI-Edited Frontend-Only Styling: account deletion confirmation -->
+    <section class="auth-page delete-confirm-page">
+        <article class="auth-panel delete-confirm-panel">
+            <span class="auth-mark auth-mark-pink delete-confirm-mark" aria-hidden="true">!</span>
+            <p class="page-eyebrow">Account deletion</p>
+            <h1 class="page-title">Delete your account?</h1>
+            <p class="page-description">
+                This will permanently delete your account and profile. This action cannot be undone.
+            </p>
+
+            <!-- AI-Edited Frontend-Only Styling: compact check and cancel controls -->
+            <div class="delete-confirm-actions">
+                <form method="post">
+                    {% csrf_token %}
+                    <button
+                        class="delete-confirm-icon delete-confirm-accept"
+                        type="submit"
+                        aria-label="Confirm account deletion"
+                        title="Confirm account deletion"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m5 12 4.5 4.5L19 7"></path>
+                        </svg>
+                    </button>
+                </form>
+                <a
+                    class="delete-confirm-icon delete-confirm-cancel"
+                    href="{% url 'profile' %}"
+                    aria-label="Cancel and keep my account"
+                    title="Cancel and keep my account"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m6 6 12 12M18 6 6 18"></path>
+                    </svg>
+                </a>
+            </div>
+            <!-- End AI-Edited Frontend-Only Styling: compact check and cancel controls -->
+        </article>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: account deletion confirmation -->
+{% endblock %}
