@@ -2,12 +2,27 @@
 {% extends "project/base.html" %}
 
 {% block content %}
-    <h1>Log In</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <input type="hidden" name="next" value="{{ next }}"> <!-- Preserves original destination -->
-        <button type="submit">Log In</button>
-    </form>
-    <a href="{% url 'signup' %}">Don't have an account yet? Sign up</a>
+    <!-- AI-Edited Frontend-Only Styling: login page -->
+    <section class="auth-page">
+        <div class="auth-panel">
+            <span class="auth-mark" aria-hidden="true">B</span>
+            <p class="page-eyebrow">Welcome back</p>
+            <h1 class="page-title">Log in</h1>
+            <p class="page-description">Pick up where you left off.</p>
+
+            <form method="post" class="project-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="project-button project-button-primary form-submit" type="submit">
+                    Log in
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                New here? <a href="{% url 'signup' %}">Create an account</a>
+            </p>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: login page -->
 {% endblock %}

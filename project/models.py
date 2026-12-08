@@ -2,6 +2,7 @@
 from django.contrib.auth.models import User
 from django.db import models
 from decimal import Decimal # for calculation
+import uuid # Group inviting
 # Create your models here.
 
 def transaction_sum(transactions):
@@ -32,7 +33,8 @@ class Group(models.Model):
     ) # Changed Budget Type from a model to a field for simplicity
     budget_goal = models.DecimalField(max_digits=11, decimal_places=2)
     streak = models.PositiveIntegerField(default=0)
-    progress = models.DecimalField(max_digits=11, decimal_places=2) # can turn into percentage in views
+    progress = models.DecimalField(max_digits=11, decimal_places=2, default=Decimal("0.00")) # can turn into percentage in views
+    invite_code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False) # Creates a permanent unique ID code for each Group.
 
     def progress_sum(self): # will use this to update progress field constantly in view
         transactions = Transaction.objects.filter(user__memberships__group=self) # all transactions made by Users in the Group
@@ -53,7 +55,7 @@ class Membership(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="memberships") # so I can reverse access as user.memberships.all() or user__memberships__group or somethign
     group = models.ForeignKey(Group, on_delete=models.CASCADE)
     join_date = models.DateTimeField(auto_now_add=True) # on creation so not whenever a membership is saved
-    contribution = models.DecimalField(max_digits=11, decimal_places=2) # Should be good unless you're like a trillionaire or something, which in that case why are you using this
+    contribution = models.DecimalField(max_digits=11, decimal_places=2, default=Decimal("0.00")) # Should be good unless you're like a trillionaire or something, which in that case why are you using this
 
     def contribution_sum(self): # will use this to update contribution field constantly through view
         ''' A helper function to calculate the total net contribution of a User to a Group '''

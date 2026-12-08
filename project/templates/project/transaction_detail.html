@@ -1,18 +1,67 @@
 <!-- Clemens Li | cl750@bu.edu | Transaction Detail Page -->
-{% extends "project/base.html"}
+{% extends "project/base.html" %}
 
 {% block content %}
-    <a href="{% url 'transaction_list' %}">Back to My Transactions</a>
-    <h1>{{ transaction.name }}</h1>
-    <p>Amount: ${{ transaction.name }}</p>
-    <p>Date: {{ transaction.date_purchased }}</p>
-    <p>Category: {{ transaction.get_transaction_category_display }}</p> <!-- get_transaction_category_display is from Django because it used choices-->
-    <p>Type:
-        {% if transaction.is_payment %}
-            Payment
-        {% else %}
-            Deposit
-        {% endif %}
-    </p>
-    <p>Private: {{ transaction.is_private }}</p>
+    <!-- AI-Edited Frontend-Only Styling: transaction detail presentation -->
+    <section class="detail-page">
+        <a class="back-link" href="{% url 'transaction_list' %}">← Back to transactions</a>
+
+        <article class="transaction-detail-panel">
+            <header class="transaction-detail-banner{% if transaction.is_payment %} transaction-detail-banner-payment{% else %} transaction-detail-banner-deposit{% endif %}">
+                <div class="transaction-detail-top">
+                    <span class="record-symbol{% if transaction.is_payment %} record-symbol-payment{% else %} record-symbol-deposit{% endif %}" aria-hidden="true">
+                        {% if transaction.is_payment %}−{% else %}+{% endif %}
+                    </span>
+                    <span class="status-pill{% if transaction.is_payment %} status-payment{% else %} status-deposit{% endif %}">
+                        {% if transaction.is_payment %}Payment{% else %}Deposit{% endif %}
+                    </span>
+                </div>
+
+                <p class="page-eyebrow">Transaction details</p>
+                <h1 class="page-title">{{ transaction.name }}</h1>
+                <p class="transaction-detail-amount{% if transaction.is_payment %} payment-amount{% else %} deposit-amount{% endif %} formatted-money" data-money="{{ transaction.amount }}">
+                    ${{ transaction.amount }}
+                </p>
+            </header>
+
+            <div class="transaction-detail-body">
+                <p class="transaction-facts-heading">Details</p>
+                <dl class="transaction-facts">
+                    <div>
+                        <dt>Date</dt>
+                        <dd>{{ transaction.date_purchased }}</dd>
+                    </div>
+                    <div>
+                        <dt>Category</dt>
+                        <dd>{{ transaction.get_transaction_category_display }}</dd>
+                    </div>
+                    <div>
+                        <dt>Privacy</dt>
+                        <dd>
+                            {% if transaction.is_private %}
+                                <span class="privacy-pill privacy-private">Private</span>
+                            {% else %}
+                                <span class="privacy-pill privacy-shared">Shared with group members</span>
+                            {% endif %}
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </article>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: transaction detail presentation -->
+
+    <!-- AI-Edited Frontend-Only Styling: display the transaction amount to two decimal places -->
+    <script>
+        document.querySelectorAll(".transaction-detail-amount[data-money]").forEach(function (element) {
+            var value = Number(element.dataset.money);
+            if (Number.isFinite(value)) {
+                element.textContent = "$" + value.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+        });
+    </script>
+    <!-- End AI-Edited Frontend-Only Styling: display the transaction amount to two decimal places -->
 {% endblock %}

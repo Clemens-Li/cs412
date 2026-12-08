@@ -2,10 +2,22 @@
 {% extends "project/base.html" %}
 
 {% block content %}
-    <h1>Add Transaction</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Save Transaction</button>
-    </form>
+    <!-- AI-Edited Frontend-Only Styling: create transaction form -->
+    <section class="form-page">
+        <a class="back-link" href="{% url 'transaction_list' %}">← Back to transactions</a>
+        <div class="form-panel">
+            <p class="page-eyebrow">Keep your budget current</p>
+            <h1 class="page-title">Add a transaction</h1>
+            <p class="page-description">Record a payment or deposit for your personal budget.</p>
+
+            <form method="post" class="project-form"> <!-- TransactionForm from froms.py -->
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="project-button project-button-primary form-submit" type="submit">
+                    Save transaction
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: create transaction form -->
 {% endblock %}

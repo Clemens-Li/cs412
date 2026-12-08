@@ -1,33 +1,60 @@
-<!-- Clemens Li | cl750@bu.edu | Base HTML page for future template customization -->
 {% load static %}
-<html>
+<!doctype html>
+<html lang="en">
     <head>
-        <title>Budget Tracker</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Budget Together</title>
         <link rel="stylesheet" href="{% static 'styles.css' %}">
     </head>
-    <body>
-        <header>
-            <h1>Budget Tracker</h1> <!-- Header -->
+    <body class="budget-app">
+        <!-- AI-Edited Frontend-Only Styling: shared project page shell -->
+        <header class="site-header">
+            <div class="site-header-inner">
+                <a class="site-brand" href="{% url 'group_list' %}">
+                    <span class="site-brand-mark" aria-hidden="true">B</span>
+                    <span>Budget Together</span>
+                </a>
+
+                {% if user.is_authenticated %} <!-- none of this is shown anyways if not logged in -->
+                    <nav class="site-nav" aria-label="Main navigation">
+                        <a href="{% url 'group_list' %}">Groups</a>
+                        <a href="{% url 'transaction_list' %}">Transactions</a>
+                        <a href="{% url 'create_transaction' %}">Add transaction</a>
+                    </nav>
+                    <div class="site-account">
+                        <!-- AI-Edited Frontend-Only Styling: self-profile shortcut -->
+                        <a class="profile-shortcut" href="{% url 'my_profile' %}" aria-label="My Profile">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="8" r="3.5"></circle>
+                                <path d="M5.5 20c.4-3.5 3-5.5 6.5-5.5s6.1 2 6.5 5.5"></path>
+                            </svg>
+                            <span>My Profile</span>
+                        </a>
+                        <!-- End AI-Edited Frontend-Only Styling: self-profile shortcut -->
+                        <form method="post" action="{% url 'logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="button button-outline">Log out</button>
+                        </form>
+                    </div>
+                {% else %}
+                    <nav class="site-nav" aria-label="Account navigation">
+                        <a href="{% url 'login' %}">Log in</a>
+                    </nav>
+                {% endif %}
+            </div>
         </header>
-        <main>
-            {% block content %} <!-- Actual content -->
+
+        <main class="site-main">
+            {% block content %}
             {% endblock %}
         </main>
-        <footer>
-            <nav>
-                {% if user.is_authenticated %}
-                    <h1>Signed in as {{ user.username }}</h1>
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button type="submit">Log Out</button>
-                    </form>
-                    <a href="{% url 'group_list' %}">All Groups</a> |
-                    <a href="{% url 'transaction_list' %}">My Transactions</a> |
-                    <a href="{% url 'create_transaction' %}">Add a Transaction</a>
-                {% else %}
-                    <a href="{% url 'login' %}">Log In</a>
-                {% endif %}
-            </nav>
+
+        <footer class="site-footer">
+            <div class="site-footer-inner">
+                <span>Budget Together</span>
+            </div>
         </footer>
+        <!-- End AI-Edited Frontend-Only Styling: shared project page shell -->
     </body>
 </html>

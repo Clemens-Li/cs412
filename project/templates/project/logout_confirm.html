@@ -1,6 +1,16 @@
 <!-- Clemens Li | cl750@bu.edu | Logout Confirmation page -->
 {% extends "project/base.html" %}
-
+<!-- Log in again button gotta be added -->
 {% block content %}
-    <h1>You've been logged out!</h1>
+    <!-- AI-Edited Frontend-Only Styling: logout confirmation page -->
+    <section class="auth-page">
+        <div class="auth-panel logout-panel">
+            <span class="auth-mark auth-mark-pink" aria-hidden="true">✓</span>
+            <p class="page-eyebrow">Session ended</p>
+            <h1 class="page-title">You’re logged out</h1>
+            <p class="page-description">Your next shared goal will be here when you’re ready.</p>
+            <a class="project-button project-button-primary" href="{% url 'login' %}">Log in again</a>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: logout confirmation page -->
 {% endblock %}

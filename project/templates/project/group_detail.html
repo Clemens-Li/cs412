@@ -2,19 +2,209 @@
 {% extends "project/base.html" %}
 
 {% block content %}
-    <h1>{{ group.name }}</h1>
-    <p>{{ group.budget_type }} goal: {{ group.budget_goal }}</p>
-    <p>Progress: {{ group.progress_sum }}</p>
+    <!-- AI-Edited Frontend-Only Styling: group detail presentation -->
+    <div class="group-detail-page">
+        <!-- AI-Edited Frontend-Only Styling: group progress gauge in the title section -->
+        <section class="group-hero">
+            <div class="group-hero-content">
+                <div class="group-hero-copy-block">
+                    <p class="eyebrow">Shared budget space</p>
+                    <!-- AI-Edited Frontend-Only Styling: overlapping group member avatars -->
+                    <div class="group-title-row">
+                        <h1>{{ group.name }}</h1>
+                        {% if memberships %}
+                            <div class="group-member-stack" aria-label="{{ memberships|length }} group members">
+                                {% for membership in memberships %}
+                                    {% if forloop.counter <= 2 %}
+                                        <span
+                                            class="group-member-avatar"
+                                            title="{{ membership.user.project_profile.display_name|default:membership.user.username }}"
+                                            aria-label="{{ membership.user.project_profile.display_name|default:membership.user.username }}"
+                                            role="img"
+                                        >
+                                            {% if membership.user.project_profile.profile_picture %}
+                                                <img src="{{ membership.user.project_profile.profile_picture.url }}" alt="">
+                                            {% else %}
+                                                {{ membership.user.project_profile.display_name|default:membership.user.username|first|upper }}
+                                            {% endif %}
+                                        </span>
+                                    {% elif forloop.counter == 3 %}
+                                        {% if forloop.revcounter == 1 %}
+                                            <span
+                                                class="group-member-avatar"
+                                                title="{{ membership.user.project_profile.display_name|default:membership.user.username }}"
+                                                aria-label="{{ membership.user.project_profile.display_name|default:membership.user.username }}"
+                                                role="img"
+                                            >
+                                                {% if membership.user.project_profile.profile_picture %}
+                                                    <img src="{{ membership.user.project_profile.profile_picture.url }}" alt="">
+                                                {% else %}
+                                                    {{ membership.user.project_profile.display_name|default:membership.user.username|first|upper }}
+                                                {% endif %}
+                                            </span>
+                                        {% else %}
+                                            <span
+                                                class="group-member-avatar group-member-overflow"
+                                                title="{{ forloop.revcounter }} more group members"
+                                                aria-label="{{ forloop.revcounter }} more group members"
+                                                role="img"
+                                            >+{{ forloop.revcounter }}</span>
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <!-- End AI-Edited Frontend-Only Styling: overlapping group member avatars -->
+                    <p class="group-hero-copy">A shared place to make progress toward your goal.</p>
+                    <div class="goal-badge">
+                        <span>{{ group.budget_type }}</span>
+                        <span class="goal-divider" aria-hidden="true"></span>
+                        <strong class="formatted-money" data-money="{{ group.budget_goal }}">${{ group.budget_goal }}</strong>
+                        <span>goal</span>
+                    </div>
+                </div>
+                <div
+                    class="progress-gauge{% if group.budget_type == 'Spending Limit' %} progress-gauge-spending{% else %} progress-gauge-savings{% endif %}"
+                    data-progress="{{ group.progress_sum }}"
+                    data-goal="{{ group.budget_goal }}"
+                    data-budget-type="{{ group.budget_type }}"
+                    role="img"
+                    aria-label="Budget goal progress"
+                >
+                    <div class="progress-gauge-inner">
+                        <strong class="progress-gauge-percent">0%</strong>
+                        <span class="progress-gauge-caption">
+                            {% if group.budget_type == "Spending Limit" %}spent{% else %}saved{% endif %}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End AI-Edited Frontend-Only Styling: group progress gauge in the title section -->
 
-    <ul>
-    {% for transaction in transactions %}
-        <li>{{ transaction.date_purchased }} — {{ transaction.name }} — ${{ transaction.amount }} | {{ transaction.user.project_profile.display_name|default:transaction.user.username }}</li> <!-- just in case there's no display name -->
-    {% empty %}
-        {% if group.budget_type == "Spending Limit" %}
-            <p>No payments yet.</p>
-        {% else %}
-            <p>No deposits yet.</p>
-        {% endif %}
-    {% endfor %}
-    </ul>
+        <div class="group-action-grid">
+            <section class="detail-card progress-card" aria-labelledby="progress-heading">
+                <div class="card-topline">
+                    <span class="card-icon progress-icon" aria-hidden="true">↗</span>
+                    <span class="card-kicker">Group overview</span>
+                </div>
+                <h2 id="progress-heading">Progress</h2>
+                <p class="progress-amount formatted-money" data-money="{{ group.progress_sum }}">${{ group.progress_sum }}</p>
+                <p class="card-help">Combined activity from group members</p>
+            </section>
+
+            <section class="detail-card invite-card" aria-labelledby="invite-heading">
+                <div class="card-topline">
+                    <span class="card-icon invite-icon" aria-hidden="true">+</span>
+                    <span class="card-kicker">Grow your group</span>
+                </div>
+                <h2 id="invite-heading">Invite someone</h2>
+                <label class="invite-label" for="group-invite-link">Share this invite link</label>
+                <input
+                    class="invite-input"
+                    id="group-invite-link"
+                    type="text"
+                    value="{{ invite_url }}"
+                    readonly
+                    aria-describedby="invite-help"
+                >
+                <p class="card-help" id="invite-help">Anyone with this link can join the group.</p>
+            </section>
+        </div>
+
+        <section class="transactions-card" aria-labelledby="transactions-heading">
+            <div class="transactions-heading">
+                <div>
+                    <p class="eyebrow">Shared activity</p>
+                    <h2 id="transactions-heading">Group transactions</h2>
+                </div>
+                <span class="transactions-caption">Visible, non-private activity</span>
+            </div>
+
+            {% for transaction in transactions %}
+                {% if forloop.first %}
+                    <ul class="transaction-list">
+                {% endif %}
+                <li class="transaction-row">
+                    <div class="transaction-mark" aria-hidden="true">
+                        {% if transaction.is_payment %}−{% else %}+{% endif %}
+                    </div>
+                    <div class="transaction-details">
+                        <span class="transaction-name">{{ transaction.name }}</span>
+                        <span class="transaction-meta">
+                            {{ transaction.date_purchased }}
+                            <span class="meta-separator" aria-hidden="true">·</span>
+                            {{ transaction.user.project_profile.display_name|default:transaction.user.username }}
+                        </span>
+                    </div>
+                    <div class="transaction-right">
+                        <span class="transaction-category">{{ transaction.get_transaction_category_display }}</span>
+                        <strong class="transaction-amount{% if transaction.is_payment %} payment-amount{% else %} deposit-amount{% endif %}">
+                            ${{ transaction.amount }}
+                        </strong>
+                    </div>
+                </li>
+                {% if forloop.last %}
+                    </ul>
+                {% endif %}
+            {% empty %}
+                <div class="empty-state">
+                    <span class="empty-state-mark" aria-hidden="true">✦</span>
+                    <h3>No shared activity yet</h3>
+                    {% if group.budget_type == "Spending Limit" %}
+                        <p>Payments from group members will appear here.</p>
+                    {% else %}
+                        <p>Deposits from group members will appear here.</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </section>
+
+        <div class="leave-group-row">
+            <p>Leaving removes you from this group.</p>
+            <form method="post" action="{% url 'leave_group' group.pk %}" onsubmit="return confirm('Leave this group?')">
+                {% csrf_token %}
+                <button type="submit" class="button button-danger">Leave group</button>
+            </form>
+        </div>
+    </div>
+    <!-- End AI-Edited Frontend-Only Styling: group detail presentation -->
+
+    <!-- AI-Edited Frontend-Only Styling: format displayed money and calculate the visual goal gauge -->
+    <script>
+        document.querySelectorAll(".formatted-money").forEach(function (element) {
+            var value = Number(element.dataset.money);
+            if (Number.isFinite(value)) {
+                element.textContent = "$" + value.toLocaleString(undefined, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+        });
+
+        document.querySelectorAll(".progress-gauge").forEach(function (gauge) {
+            var progress = Number(gauge.dataset.progress);
+            var goal = Number(gauge.dataset.goal);
+            var isSpending = gauge.dataset.budgetType === "Spending Limit";
+
+            if (!Number.isFinite(progress) || !Number.isFinite(goal) || goal <= 0) {
+                return;
+            }
+
+            var ratio = isSpending ? Math.abs(progress) / goal : progress / goal;
+            var percent = Math.max(0, ratio * 100);
+            var ringPercent = Math.min(percent, 100);
+
+            gauge.style.setProperty("--gauge-value", (ringPercent * 3.6) + "deg");
+            gauge.querySelector(".progress-gauge-percent").textContent =
+                Math.round(percent).toLocaleString() + "%";
+            gauge.setAttribute(
+                "aria-label",
+                Math.round(percent) + "% " +
+                (isSpending ? "of the spending limit used" : "of the savings goal reached")
+            );
+        });
+    </script>
+    <!-- End AI-Edited Frontend-Only Styling: format displayed money and calculate the visual goal gauge -->
 {% endblock %}

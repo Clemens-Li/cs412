@@ -1,6 +1,6 @@
 ''' Clemens Li | cl750@bu.edu | Views (GroupListView, GroupDetailView, TransactionListView, TransactionDetailView, CreateTransactionView, Authentication Views)'''
-from django.shortcuts import render
-from django.views.generic import CreateView, DetailView, ListView, TemplateView
+from django.shortcuts import redirect
+from django.views.generic import CreateView, DetailView, ListView, TemplateView, View
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -43,6 +43,7 @@ class GroupDetailView(ProjectLoginRequiredMixin, DetailView):
         context["transactions"] = Transaction.objects.filter(user__memberships__group=self.object, # all Transactions made by members
                                                              is_private=False, # all non-private Transaction instances
                                                              is_payment=(self.object.budget_type == "Spending Limit")) # Removes deposits for spending limits, and payments for saving goals
+        context["invite_url"] = self.request.build_absolute_uri(reverse("group_invite", kwargs={"invite_code": self.object.invite_code})) # Builds the proper URL using the invite code
         return context
 
 class TransactionListView(ProjectLoginRequiredMixin, ListView):
@@ -77,18 +78,18 @@ class ProjectLoginView(LoginView):
     
 class SignUpView(CreateView):
     ''' A view template that displays the sign up form for a Profile/User '''
-    form_class = UserCreationForm
+    form_class = SignUpForm # has custom fields for display_name and profile_picture besides just the User signup
     template_name = "project/signup.html"
     success_url = reverse_lazy("group_list") # avoid loading conflict
 
     def form_valid(self, form):
         ''' Defines the response behavior for a valid form submission '''
         response = super().form_valid(form) # sets self.object to saved user
-        Profile.objects.create(user=self.object)
+        Profile.objects.create(user=self.object, display_name=form.cleaned_data["display_name"], profile_picture=form.cleaned_data["profile_picture"])
         login(self.request, self.object) # login after successful profile creation
         return response
 
-class CreateTransactionView(CreateView):
+class CreateTransactionView(ProjectLoginRequiredMixin, CreateView):
     ''' A view template that displays the form for a Transaction creation '''
     form_class = TransactionForm
     template_name = "project/create_transaction_form.html"
@@ -100,3 +101,43 @@ class CreateTransactionView(CreateView):
         form.instance.user = self.request.user
         form.instance.amount = -amount if form.cleaned_data["is_payment"] else amount
         return super().form_valid(form)
+
+class CreateGroupView(ProjectLoginRequiredMixin, CreateView):
+    ''' A view template that displays the form for a Group creation '''
+    form_class = GroupForm
+    template_name = "project/create_group_form.html"
+    success_url = reverse_lazy("group_list") # after group creation, go back to user list
+
+    def form_valid(self, form):
+        ''' Defines the response behavior for a valid form submission '''
+        group = form.save()
+        Membership.objects.create(user=self.request.user, group=group) # Adds the current user to the new group
+        return redirect("group_list")
+
+class InviteGroupView(ProjectLoginRequiredMixin, View):
+    ''' A view that allows an authenticated User to join a Group via invite code '''
+    def get(self, request, invite_code):
+        ''' '''
+        group = Group.objects.get(invite_code=invite_code)
+        Membership.objects.get_or_create(user=request.user, group=group) # Create a Group Membership for the User if it doesn't have one already
+        return redirect("group", pk=group.pk)
+
+class LeaveGroupView(ProjectLoginRequiredMixin, View):
+    ''' A view that allows an authenticated User to leave a Group '''
+    def post(self, request, pk):
+        membership = Membership.objects.get_or_create(user=request.user, group__pk=pk)
+        group = membership.group
+        membership.delete()
+        if not Membership.objects.get(group=group).exists():
+            group.delete()
+        return redirect("group_list)")
+
+class MyProfileView(ProjectLoginRequiredMixin, DetailView):
+    ''' A view template that displays the current User's profile '''
+    model = Profile
+    template_name = "project/my_profile.html"
+    context_object_name = "profile"
+
+    def get_object(self, queryset=None):
+        ''' Overrides default behavior to get the profile of the current User '''
+        return self.request.user.project_profile

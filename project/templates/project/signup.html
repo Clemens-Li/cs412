@@ -2,11 +2,26 @@
 {% extends "project/base.html" %}
 
 {% block content %}
-    <h1>Create an account</h1>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Sign Up</button>
-    </form>
-    <a href="{% url 'login' %}">Already have an account? Log in</a>
+    <!-- AI-Edited Frontend-Only Styling: signup page -->
+    <section class="auth-page">
+        <div class="auth-panel">
+            <span class="auth-mark" aria-hidden="true">B</span>
+            <p class="page-eyebrow">Start your next goal</p>
+            <h1 class="page-title">Create an account</h1>
+            <p class="page-description">Make budgeting feel better, together.</p>
+
+            <form method="post" enctype="multipart/form-data" class="project-form"> <!-- So the profile fields can be shown too -->
+                {% csrf_token %}
+                {{ form.as_p }} <!-- Creates User and a Profile -->
+                <button class="project-button project-button-primary form-submit" type="submit">
+                    Sign up
+                </button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="{% url 'login' %}">Log in</a>
+            </p>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: signup page -->
 {% endblock %}

@@ -2,14 +2,41 @@
 {% extends "project/base.html" %}
 
 {% block content %}
-    <h1>Budget groups</h1>
-    <ul>
-        {% for group in groups %}
-            <li>
-                <a href="{% url 'group' group.pk %}">{{ group.name }}</a>
-            </li>
-        {% empty %}
-            <li>No groups yet.</li>
-        {% endfor %}
-    </ul>
+    <!-- AI-Edited Frontend-Only Styling: group list presentation -->
+    <section class="project-page">
+        <header class="page-heading">
+            <div>
+                <p class="page-eyebrow">Plan together</p>
+                <h1 class="page-title">Budget groups</h1>
+                <p class="page-description">Shared goals, one step at a time.</p>
+            </div>
+            <a class="project-button project-button-primary" href="{% url 'create_group' %}">
+                <span aria-hidden="true">+</span>
+                Create a group
+            </a>
+        </header>
+
+        <div class="group-list-grid">
+            {% for group in groups %}
+                <a class="group-list-card" href="{% url 'group' group.pk %}">
+                    <span class="group-list-card-icon" aria-hidden="true">G</span>
+                    <span class="group-list-card-copy">
+                        <strong>{{ group.name }}</strong>
+                        <span>{{ group.budget_type }}</span>
+                    </span>
+                    <span class="group-list-card-arrow" aria-hidden="true">→</span>
+                </a>
+            {% empty %}
+                <div class="project-empty-state">
+                    <span class="project-empty-icon" aria-hidden="true">✦</span>
+                    <h2>No groups yet</h2>
+                    <p>Create a group to start working toward a shared budget goal.</p>
+                    <a class="project-button project-button-secondary" href="{% url 'create_group' %}">
+                        Create your first group
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: group list presentation -->
 {% endblock %}

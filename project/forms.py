@@ -1,6 +1,8 @@
 ''' Clemens Li | cl750@bu.edu | Forms (TransactionForm) '''
 from django import forms
-from .models import Transaction
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+from .models import Transaction, Group, Profile
 
 class TransactionForm(forms.ModelForm):
     ''' A form for the creation of a new Transaction '''
@@ -22,3 +24,15 @@ class TransactionForm(forms.ModelForm):
                 format="%Y-%m-%d" # Year-Month-Date format
             )
         }
+
+class GroupForm(forms.ModelForm):
+    ''' A form for the creation of a new Group '''
+    class Meta:
+        ''' Form-level metadata (fields) '''
+        model = Group
+        fields = ["name", "budget_type", "budget_goal"]
+
+class SignUpForm(UserCreationForm):
+    ''' A form for the creation of a new User (as well as field submission for the linked Profile)'''
+    display_name = forms.CharField(max_length=100)
+    profile_picture = forms.ImageField(required=False) # I don't put these in Meta because these are from Profile not User
