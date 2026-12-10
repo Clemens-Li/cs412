@@ -129,9 +129,9 @@ class LeaveGroupView(ProjectLoginRequiredMixin, View):
         ''' Handles the incoming POST request to delete the Membership relation '''
         membership = Membership.objects.get(user=request.user, group__pk=pk)
         group = membership.group
-        membership.delete()
         if membership.group.owner_id == request.user.id:
             return HttpResponseForbidden("Owners must delete the group instead.") # This is only if the owner uses direct link, I made sure they only have a delete group button on the UI
+        membership.delete()
         # no longer useful because I added owner
         # if not Membership.objects.filter(group=group).exists(): # if there aren't any users left
         #     group.delete() # delete (I should really make an owner attribute)
