@@ -1,4 +1,4 @@
-''' Clemens Li | cl750@bu.edu | Views (GroupListView, GroupDetailView, TransactionListView, TransactionDetailView, CreateTransactionView, Authentication Views)'''
+''' Clemens Li | cl750@bu.edu | Views '''
 from django.shortcuts import redirect
 from django.views.generic import CreateView, DetailView, ListView, DeleteView, TemplateView, UpdateView, View
 from django.contrib.auth import login, logout
@@ -6,6 +6,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView
 from django.urls import reverse, reverse_lazy
+from django.http import HttpResponseForbidden # So I don't just have mystery crashes for stuff
 from .forms import *
 from .models import *
 
@@ -41,7 +42,6 @@ class GroupDetailView(ProjectLoginRequiredMixin, DetailView):
         context = super().get_context_data(**kwargs)
         context["memberships"] = Membership.objects.filter(group=self.object) # all Memberships for the view's Group instance
         context["transactions"] = Transaction.objects.filter(user__memberships__group=self.object, # all Transactions made by members
-                                                             is_private=False, # all non-private Transaction instances
                                                              is_payment=(self.object.budget_type == "Spending Limit")) # Removes deposits for spending limits, and payments for saving goals
         context["invite_url"] = self.request.build_absolute_uri(reverse("group_invite", kwargs={"invite_code": self.object.invite_code})) # Builds the proper URL using the invite code
         return context
@@ -113,7 +113,7 @@ class CreateGroupView(ProjectLoginRequiredMixin, CreateView):
         group.owner = self.request.user
         group.save()
         Membership.objects.create(user=self.request.user, group=group) # Adds the current user to the new group
-        return redirect("group", pk=group.pk) # after group creation, go back to user list
+        return redirect("group", pk=group.pk) # after group creation, go back to group detail
 
 class InviteGroupView(ProjectLoginRequiredMixin, View):
     ''' A view that allows an authenticated User to join a Group via invite code '''
@@ -130,8 +130,11 @@ class LeaveGroupView(ProjectLoginRequiredMixin, View):
         membership = Membership.objects.get(user=request.user, group__pk=pk)
         group = membership.group
         membership.delete()
-        if not Membership.objects.filter(group=group).exists(): # if there aren't any users left
-            group.delete() # delete (I should really make an owner attribute)
+        if membership.group.owner_id == request.user.id:
+            return HttpResponseForbidden("Owners must delete the group instead.") # This is only if the owner uses direct link, I made sure they only have a delete group button on the UI
+        # no longer useful because I added owner
+        # if not Membership.objects.filter(group=group).exists(): # if there aren't any users left
+        #     group.delete() # delete (I should really make an owner attribute)
         return redirect("group_list")
 
 class ProfileDetailView(ProjectLoginRequiredMixin, DetailView):
@@ -167,8 +170,8 @@ class UpdateGroupView(ProjectLoginRequiredMixin, UpdateView):
     success_url = reverse_lazy("group_list")
 
     def get_queryset(self):
-        ''' Returns a query set of all Users allowed to update the Group '''
-        return Group.objects.filter(membership__user=self.request.user)
+        ''' Returns a query set of all Groups the User is allowed to update '''
+        return Group.objects.filter(owner=self.request.user)
 
 class UpdateProfileView(ProjectLoginRequiredMixin, UpdateView):
     ''' A view that allows an authenticated User to update its own Profile '''

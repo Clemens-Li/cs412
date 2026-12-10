@@ -27,7 +27,17 @@
                             {% if transaction.is_payment %}−{% else %}+{% endif %}
                         </span>
                         <span class="record-copy">
-                            <strong>{{ transaction.name }}</strong>
+                            <span class="transaction-title-row">
+                                <strong>{{ transaction.name }}</strong>
+                                <!-- AI-Edited Frontend-Only Styling: transaction ownership and privacy badges -->
+                                <span class="transaction-badge-row">
+                                    <span class="transaction-mine-label">mine</span>
+                                    {% if transaction.is_private %}
+                                        <span class="transaction-private-label">private</span>
+                                    {% endif %}
+                                </span>
+                                <!-- End AI-Edited Frontend-Only Styling: transaction ownership and privacy badges -->
+                            </span>
                             <span>{{ transaction.date_purchased }} · {{ transaction.get_transaction_category_display }}</span>
                         </span>
                         <strong class="record-amount{% if transaction.is_payment %} payment-amount{% else %} deposit-amount{% endif %}">

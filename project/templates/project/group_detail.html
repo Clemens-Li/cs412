@@ -147,25 +147,38 @@
                         {% if transaction.is_payment %}−{% else %}+{% endif %}
                     </div>
                     <div class="transaction-details">
-                        <span class="transaction-name">{{ transaction.name }}</span>
+                        <!-- AI-Edited Frontend-Only Styling: censor private transaction details in group activity -->
+                        <span class="transaction-name">
+                            {% if transaction.is_private %}********{% else %}{{ transaction.name }}{% endif %}
+                        </span>
                         <span class="transaction-meta">
-                            {{ transaction.date_purchased }}
+                            {% if transaction.is_private %}********{% else %}{{ transaction.date_purchased }}{% endif %}
                             <span class="meta-separator" aria-hidden="true">·</span>
                             {{ transaction.user.project_profile.display_name|default:transaction.user.username }}
-                            {% if transaction.user_id == user.id %}
-                                <!-- AI-Edited Frontend-Only Styling: identify the current user's group transactions -->
-                                <span class="transaction-mine-label">mine</span>
-                                <!-- End AI-Edited Frontend-Only Styling: identify the current user's group transactions -->
-                            {% endif %}
+                            <span class="transaction-badge-row">
+                                {% if transaction.user_id == user.id %}
+                                    <!-- AI-Edited Frontend-Only Styling: identify the current user's group transactions -->
+                                    <span class="transaction-mine-label">mine</span>
+                                    <!-- End AI-Edited Frontend-Only Styling: identify the current user's group transactions -->
+                                {% endif %}
+                                {% if transaction.is_private %}
+                                    <!-- AI-Edited Frontend-Only Styling: identify private group transactions -->
+                                    <span class="transaction-private-label">private</span>
+                                    <!-- End AI-Edited Frontend-Only Styling: identify private group transactions -->
+                                {% endif %}
+                            </span>
                         </span>
                     </div>
                     <div class="transaction-right">
-                        <span class="transaction-category">{{ transaction.get_transaction_category_display }}</span>
+                        <span class="transaction-category">
+                            {% if transaction.is_private %}********{% else %}{{ transaction.get_transaction_category_display }}{% endif %}
+                        </span>
                         <strong class="transaction-amount{% if transaction.is_payment %} payment-amount{% else %} deposit-amount{% endif %}">
                             ${{ transaction.amount }}
                         </strong>
                     </div>
                 </li>
+                <!-- End AI-Edited Frontend-Only Styling: censor private transaction details in group activity -->
                 {% if forloop.last %}
                     </ul>
                 {% endif %}
@@ -185,10 +198,17 @@
         <div class="leave-group-row">
             <!-- AI-Edited Frontend-Only Styling: show the group delete action only to its owner -->
             {% if user.id == group.owner_id %}
-                <p>You own this group. Deleting it permanently removes the group and its memberships.</p>
-                <a class="group-action-button" href="{% url 'delete_group' group.pk %}">
-                    Delete group
-                </a>
+                <p>You own this group. You can update or delete it.</p>
+                <div class="group-owner-actions">
+                    <!-- AI-Edited Frontend-Only Styling: owner access to group update -->
+                    <a class="group-action-button group-edit-button" href="{% url 'update_group' group.pk %}">
+                        Update group
+                    </a>
+                    <!-- End AI-Edited Frontend-Only Styling: owner access to group update -->
+                    <a class="group-action-button" href="{% url 'delete_group' group.pk %}">
+                        Delete group
+                    </a>
+                </div>
             {% else %}
                 <p>Leaving removes you from this group.</p>
                 <form method="post" action="{% url 'leave_group' group.pk %}" onsubmit="return confirm('Leave this group?')">

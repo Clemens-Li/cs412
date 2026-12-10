@@ -21,7 +21,17 @@
                 </div>
 
                 <p class="page-eyebrow">Transaction details</p>
-                <h1 class="page-title">{{ transaction.name }}</h1>
+                <div class="transaction-detail-title-row">
+                    <h1 class="page-title">{{ transaction.name }}</h1>
+                    <!-- AI-Edited Frontend-Only Styling: transaction ownership and privacy badges -->
+                    <span class="transaction-badge-row">
+                        <span class="transaction-mine-label">mine</span>
+                        {% if transaction.is_private %}
+                            <span class="transaction-private-label">private</span>
+                        {% endif %}
+                    </span>
+                    <!-- End AI-Edited Frontend-Only Styling: transaction ownership and privacy badges -->
+                </div>
                 <p class="transaction-detail-amount{% if transaction.is_payment %} payment-amount{% else %} deposit-amount{% endif %} formatted-money" data-money="{{ transaction.amount }}">
                     ${{ transaction.amount }}
                 </p>

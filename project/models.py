@@ -23,7 +23,7 @@ class Profile(models.Model):
 class Group(models.Model):
     ''' The data for a Group instance '''
     name = models.CharField(max_length=100, blank=False)
-    owner = models.ForeignKey(User, related_name="owned_groups", on_delete=models.PROTECT)
+    owner = models.ForeignKey(User, related_name="owned_groups", on_delete=models.CASCADE)
     join_date = models.DateTimeField(auto_now_add=True) # Avoid update per save
     budget_type = models.CharField(
         max_length=30,
@@ -38,6 +38,7 @@ class Group(models.Model):
     invite_code = models.UUIDField(default=uuid.uuid4, unique=True, editable=False) # Creates a permanent unique ID code for each Group.
 
     def progress_sum(self): # will use this to update progress field constantly in view
+        ''' Calculates the sum of all transactions counting towards the current Group '''
         transactions = Transaction.objects.filter(user__memberships__group=self) # all transactions made by Users in the Group
         payments = transaction_sum(transactions.filter(is_payment=True))
         deposits = transaction_sum(transactions.filter(is_payment=False))
