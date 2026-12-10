@@ -1,0 +1,36 @@
+<!-- Clemens Li | cl750@bu.edu | HTML for image submission for profile pictures -->
+<!-- AI-Edited Frontend Only Styling: profile picture controls -->
+<div class="profile-picture-control{% if widget.is_initial %} has-current-picture{% endif %}">
+    {% if widget.is_initial %}
+        <div class="profile-picture-preview">
+            <img
+                src="{{ widget.value.url }}"
+                data-current-src="{{ widget.value.url }}"
+                alt="Current profile picture"
+            >
+            <div class="profile-picture-placeholder" role="img" aria-label="No image">
+                No image
+            </div>
+            {% if not widget.required %}
+                <label class="profile-picture-clear-button" title="Clear current picture">
+                    <input
+                        type="checkbox"
+                        name="{{ widget.checkbox_name }}"
+                        id="{{ widget.checkbox_id }}"
+                        aria-label="Clear current profile picture"
+                        {% if widget.attrs.disabled %}disabled{% endif %}
+                        {% if widget.attrs.checked %}checked{% endif %}
+                    >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 14h11l1-14M9 7V4h6v3"></path>
+                    </svg>
+                </label>
+            {% endif %}
+        </div>
+    {% endif %}
+    <div class="profile-picture-upload">
+        <label for="{{ widget.attrs.id }}">Choose a new picture</label>
+        <input type="{{ widget.type }}" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>
+    </div>
+</div>
+<!-- End AI-Edited Frontend Only Styling: profile picture controls -->

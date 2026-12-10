@@ -1,6 +1,6 @@
 ''' Clemens Li | cl750@bu.edu | Views (GroupListView, GroupDetailView, TransactionListView, TransactionDetailView, CreateTransactionView, Authentication Views)'''
 from django.shortcuts import redirect
-from django.views.generic import CreateView, DetailView, ListView, DeleteView, TemplateView, View
+from django.views.generic import CreateView, DetailView, ListView, DeleteView, TemplateView, UpdateView, View
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -91,7 +91,7 @@ class SignUpView(CreateView):
 
 class CreateTransactionView(ProjectLoginRequiredMixin, CreateView):
     ''' A view template that displays the form for a Transaction creation '''
-    form_class = TransactionForm
+    form_class = TransactionForm # Transaction model
     template_name = "project/create_transaction_form.html"
     success_url = reverse_lazy("transaction_list") # still a little unclear on lazy vs. regular, let me research
 
@@ -104,20 +104,19 @@ class CreateTransactionView(ProjectLoginRequiredMixin, CreateView):
 
 class CreateGroupView(ProjectLoginRequiredMixin, CreateView):
     ''' A view template that displays the form for a Group creation '''
-    form_class = GroupForm
+    form_class = GroupForm # Group model
     template_name = "project/create_group_form.html"
-    success_url = reverse_lazy("group_list") # after group creation, go back to user list
 
     def form_valid(self, form):
         ''' Defines the response behavior for a valid form submission '''
         group = form.save()
         Membership.objects.create(user=self.request.user, group=group) # Adds the current user to the new group
-        return redirect("group_list")
+        return redirect("group", pk=group.pk) # after group creation, go back to user list
 
 class InviteGroupView(ProjectLoginRequiredMixin, View):
     ''' A view that allows an authenticated User to join a Group via invite code '''
     def get(self, request, invite_code):
-        ''' '''
+        ''' Handles the incoming GET request to create a new Membership relation and redirect to the group site '''
         group = Group.objects.get(invite_code=invite_code)
         Membership.objects.get_or_create(user=request.user, group=group) # Create a Group Membership for the User if it doesn't have one already
         return redirect("group", pk=group.pk)
@@ -125,17 +124,18 @@ class InviteGroupView(ProjectLoginRequiredMixin, View):
 class LeaveGroupView(ProjectLoginRequiredMixin, View):
     ''' A view that allows an authenticated User to leave a Group '''
     def post(self, request, pk):
-        membership = Membership.objects.get_or_create(user=request.user, group__pk=pk)
+        ''' Handles the incoming POST request to delete the Membership relation '''
+        membership = Membership.objects.get(user=request.user, group__pk=pk)
         group = membership.group
         membership.delete()
-        if not Membership.objects.get(group=group).exists():
-            group.delete()
-        return redirect("group_list)")
+        if not Membership.objects.filter(group=group).exists(): # if there aren't any users left
+            group.delete() # delete (I should really make an owner attribute)
+        return redirect("group_list")
 
-class ProfileView(ProjectLoginRequiredMixin, DetailView):
+class ProfileDetailView(ProjectLoginRequiredMixin, DetailView):
     ''' A view template that displays the current User's profile '''
     model = Profile
-    template_name = "project/profile.html"
+    template_name = "project/profile_detail.html"
     context_object_name = "profile"
 
     def get_object(self, queryset=None):
@@ -158,4 +158,33 @@ class DeleteProfileView(ProjectLoginRequiredMixin, DeleteView):
         logout(self.request) # ends user session
         return response
 
-    
+class UpdateGroupView(ProjectLoginRequiredMixin, UpdateView):
+    ''' A view that allows an authenticated User to update a Group '''
+    form_class = GroupForm # borrows the same GroupForm as CreateGroupView, Group model
+    template_name = "project/update_group_form.html"
+    success_url = reverse_lazy("group_list")
+
+    def get_queryset(self):
+        ''' Returns a query set of all Users allowed to update the Group '''
+        return Group.objects.filter(membership__user=self.request.user)
+
+class UpdateProfileView(ProjectLoginRequiredMixin, UpdateView):
+    ''' A view that allows an authenticated User to update its own Profile '''
+    form_class = ProfileForm # Profile model
+    template_name = "project/update_profile_form.html"
+    success_url = reverse_lazy("profile")
+
+    def get_object(self, queryset=None):
+        ''' Overrides default behavior to get the profile of the current User '''
+        return self.request.user.project_profile
+
+class UpdateTransactionView(ProjectLoginRequiredMixin, UpdateView):
+    ''' A view that allows an authenticated User to update a Transaction '''
+    form_class = TransactionForm # Transaction model
+    template_name = "project/update_transaction_form.html"
+    success_url = reverse_lazy("transaction_list") # Return to the transaction list
+
+    def get_queryset(self):
+        ''' Returns a query set of all Transactions the User can update '''
+        return Transaction.objects.filter(user=self.request.user)
+

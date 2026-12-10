@@ -1,0 +1,23 @@
+<!-- Clemens Li | cl750@bu.edu | Update Group page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <!-- AI-Edited Frontend-Only Styling: update group form -->
+    <section class="form-page">
+        <a class="back-link" href="{% url 'group' object.pk %}">← Back to group</a>
+        <div class="form-panel">
+            <p class="page-eyebrow">Shared budget space</p>
+            <h1 class="page-title">Update group</h1>
+            <p class="page-description">Change the name or budget goal for this group.</p>
+
+            <form method="post" class="project-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="project-button project-button-primary form-submit" type="submit">
+                    Save changes
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: update group form -->
+{% endblock %}

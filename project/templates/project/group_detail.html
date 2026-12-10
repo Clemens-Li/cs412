@@ -101,15 +101,31 @@
                 </div>
                 <h2 id="invite-heading">Invite someone</h2>
                 <label class="invite-label" for="group-invite-link">Share this invite link</label>
-                <input
-                    class="invite-input"
-                    id="group-invite-link"
-                    type="text"
-                    value="{{ invite_url }}"
-                    readonly
-                    aria-describedby="invite-help"
-                >
+                <div class="invite-copy-controls">
+                    <input
+                        class="invite-input"
+                        id="group-invite-link"
+                        type="text"
+                        value="{{ invite_url }}"
+                        readonly
+                        aria-describedby="invite-help invite-copy-status"
+                    >
+                    <!-- AI-Edited Frontend Only Styling: copy group invite link -->
+                    <button
+                        class="project-button project-button-secondary invite-copy-button"
+                        id="copy-group-invite"
+                        type="button"
+                        aria-label="Copy invite link"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                            <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path>
+                        </svg>
+                    </button>
+                    <!-- End AI-Edited Frontend Only Styling: copy group invite link -->
+                </div>
                 <p class="card-help" id="invite-help">Anyone with this link can join the group.</p>
+                <p class="invite-copy-status" id="invite-copy-status" role="status" aria-live="polite"></p>
             </section>
         </div>
 
@@ -207,4 +223,29 @@
         });
     </script>
     <!-- End AI-Edited Frontend-Only Styling: format displayed money and calculate the visual goal gauge -->
+
+    <!-- AI-Edited Frontend Only Styling: copy group invite link -->
+    <script>
+        var inviteInput = document.getElementById("group-invite-link");
+        var copyInviteButton = document.getElementById("copy-group-invite");
+        var inviteCopyStatus = document.getElementById("invite-copy-status");
+
+        copyInviteButton.addEventListener("click", function () {
+            if (!navigator.clipboard || !navigator.clipboard.writeText || !window.isSecureContext) {
+                inviteInput.focus();
+                inviteInput.select();
+                inviteCopyStatus.textContent = "Clipboard access is unavailable. The link is selected; press Ctrl+C to copy.";
+                return;
+            }
+
+            navigator.clipboard.writeText(inviteInput.value).then(function () {
+                inviteCopyStatus.textContent = "Invite link copied.";
+            }).catch(function () {
+                inviteInput.focus();
+                inviteInput.select();
+                inviteCopyStatus.textContent = "Could not copy automatically. The link is selected; press Ctrl+C to copy.";
+            });
+        });
+    </script>
+    <!-- End AI-Edited Frontend Only Styling: copy group invite link -->
 {% endblock %}

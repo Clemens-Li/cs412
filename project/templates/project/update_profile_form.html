@@ -1,0 +1,87 @@
+<!-- Clemens Li | cl750@bu.edu | Update Profile page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <!-- AI-Edited Frontend Only Styling: update profile form -->
+    <section class="form-page">
+        <a class="back-link" href="{% url 'profile' %}">← Back to profile</a>
+        <div class="form-panel">
+            <p class="page-eyebrow">Personal account</p>
+            <h1 class="page-title">Update profile</h1>
+            <p class="page-description">Update your display name or profile picture.</p>
+
+            <form method="post" enctype="multipart/form-data" class="project-form profile-update-form">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <div class="profile-update-field">
+                    {{ form.display_name.errors }}
+                    {{ form.display_name.label_tag }}
+                    {{ form.display_name }}
+                    {{ form.display_name.help_text }}
+                </div>
+                <div class="profile-update-field">
+                    {{ form.profile_picture.errors }}
+                    {{ form.profile_picture.label_tag }}
+                    {{ form.profile_picture }}
+                    {{ form.profile_picture.help_text }}
+                </div>
+                <button class="project-button project-button-primary form-submit" type="submit">
+                    Save changes
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend Only Styling: update profile form -->
+    <!-- AI-Edited Frontend Only Styling: reveal profile picture upload when editing -->
+    <script>
+        document.querySelectorAll(".profile-picture-control.has-current-picture").forEach(function (control) {
+            var clearCheckbox = control.querySelector('input[type="checkbox"]');
+            var fileInput = control.querySelector('input[type="file"]');
+            var previewImage = control.querySelector(".profile-picture-preview img");
+            var selectedImageUrl = null;
+
+            if (!clearCheckbox || !fileInput || !previewImage) {
+                return;
+            }
+
+            function updateUploadVisibility() {
+                control.classList.toggle("is-editing", clearCheckbox.checked || fileInput.files.length > 0);
+            }
+
+            clearCheckbox.addEventListener("change", function () {
+                if (clearCheckbox.checked) {
+                    fileInput.value = "";
+                    control.classList.add("is-cleared");
+                }
+                updateUploadVisibility();
+            });
+
+            fileInput.addEventListener("change", function () {
+                if (fileInput.files.length > 0) {
+                    clearCheckbox.checked = false;
+                    control.classList.remove("is-cleared");
+                    control.classList.add("has-selected-picture");
+                    if (selectedImageUrl) {
+                        URL.revokeObjectURL(selectedImageUrl);
+                    }
+                    selectedImageUrl = URL.createObjectURL(fileInput.files[0]);
+                    previewImage.src = selectedImageUrl;
+                    previewImage.alt = "Selected profile picture preview";
+                } else if (selectedImageUrl) {
+                    URL.revokeObjectURL(selectedImageUrl);
+                    selectedImageUrl = null;
+                    control.classList.remove("has-selected-picture");
+                    previewImage.src = previewImage.dataset.currentSrc;
+                    previewImage.alt = "Current profile picture";
+                }
+                updateUploadVisibility();
+            });
+
+            if (clearCheckbox.checked) {
+                control.classList.add("is-cleared");
+            }
+            updateUploadVisibility();
+        });
+    </script>
+    <!-- End AI-Edited Frontend Only Styling: reveal profile picture upload when editing -->
+{% endblock %}

@@ -1,0 +1,23 @@
+<!-- Clemens Li | cl750@bu.edu | Update Transaction page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <!-- AI-Edited Frontend-Only Styling: update transaction form -->
+    <section class="form-page">
+        <a class="back-link" href="{% url 'transaction' object.pk %}">← Back to transaction</a>
+        <div class="form-panel">
+            <p class="page-eyebrow">Keep your budget current</p>
+            <h1 class="page-title">Update transaction</h1>
+            <p class="page-description">Edit the details of this payment or deposit.</p>
+
+            <form method="post" class="project-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="project-button project-button-primary form-submit" type="submit">
+                    Save changes
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: update transaction form -->
+{% endblock %}

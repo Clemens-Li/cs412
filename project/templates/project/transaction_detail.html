@@ -5,6 +5,9 @@
     <!-- AI-Edited Frontend-Only Styling: transaction detail presentation -->
     <section class="detail-page">
         <a class="back-link" href="{% url 'transaction_list' %}">← Back to transactions</a>
+        <a class="project-button project-button-primary" href="{% url 'update_transaction' transaction.pk %}">
+            Edit transaction
+        </a>
 
         <article class="transaction-detail-panel">
             <header class="transaction-detail-banner{% if transaction.is_payment %} transaction-detail-banner-payment{% else %} transaction-detail-banner-deposit{% endif %}">

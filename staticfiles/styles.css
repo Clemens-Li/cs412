@@ -508,6 +508,52 @@ nav a.button:focus-visible {
     font-size: 0.85rem;
 }
 
+/* AI-Edited Frontend Only Styling: group invite copy control */
+.invite-copy-controls {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.budget-app .invite-copy-controls .invite-input {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 0;
+    border-right: 0;
+    border-radius: 0.7rem 0 0 0.7rem;
+}
+
+.budget-app .invite-copy-controls .invite-copy-button {
+    width: 2.8rem;
+    min-width: 2.8rem;
+    flex: 0 0 2.8rem;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 0 0.7rem 0.7rem 0;
+}
+
+.invite-copy-button svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.invite-copy-status {
+    margin: 0.55rem 0 0;
+    color: var(--stormy-teal);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.invite-copy-status:empty {
+    display: none;
+}
+/* End AI-Edited Frontend Only Styling: group invite copy control */
+
 .transactions-card {
     overflow: hidden;
 }
@@ -1123,6 +1169,123 @@ nav a.button:focus-visible {
     margin-top: 0.45rem;
 }
 
+/* AI-Edited Frontend Only Styling: profile update field layout */
+.profile-update-field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.profile-picture-control.has-current-picture:not(.is-editing) .profile-picture-upload {
+    display: none;
+}
+
+.profile-picture-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) 2.35rem;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.profile-picture-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid #c9d8d2;
+    border-radius: 0.85rem;
+    background: #fff;
+    object-fit: cover;
+}
+
+.profile-picture-placeholder {
+    display: none;
+    width: 100%;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid #c9d1d5;
+    border-radius: 0.85rem;
+    background: #e5e8ea;
+    color: #59666d;
+    font-weight: 750;
+}
+
+.profile-picture-control.is-cleared .profile-picture-preview img {
+    display: none;
+}
+
+.profile-picture-control.is-cleared .profile-picture-placeholder {
+    display: grid;
+}
+
+.profile-picture-control.is-cleared .profile-picture-clear-button,
+.profile-picture-control.has-selected-picture .profile-picture-clear-button {
+    display: none;
+}
+
+.profile-picture-clear-button {
+    position: relative;
+    display: grid;
+    width: 2.35rem;
+    height: 2.35rem;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(125, 35, 66, 0.2);
+    border-radius: 0.7rem;
+    background: #fbe0e9;
+    color: #7d2342 !important;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.profile-picture-clear-button svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.profile-picture-clear-button:hover {
+    background: var(--pink-mist);
+    transform: translateY(-1px);
+}
+
+.profile-picture-clear-button:focus-within {
+    outline: 2px solid #7d2342;
+    outline-offset: 3px;
+}
+
+.profile-picture-clear-button input[type="checkbox"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.profile-picture-upload {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+}
+
+.profile-picture-upload > label {
+    color: var(--dark-teal);
+    font-size: 0.88rem;
+    font-weight: 750;
+}
+
+.profile-picture-upload input[type="file"] {
+    display: block;
+    max-width: 100%;
+}
+/* End AI-Edited Frontend Only Styling: profile update field layout */
+
 .auth-page {
     display: grid;
     min-height: 60vh;
@@ -1552,11 +1715,13 @@ nav a.button:focus-visible {
     font-size: 0.95rem;
 }
 
+/* AI-Edited Frontend Only Styling: paired profile information and actions */
 .my-profile-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
-    gap: 2rem;
     padding: clamp(1.4rem, 5vw, 2.4rem);
+}
+
+.my-profile-section-heading {
+    margin-bottom: 1.25rem;
 }
 
 .my-profile-section-heading h2 {
@@ -1565,20 +1730,31 @@ nav a.button:focus-visible {
     font-size: 1.25rem;
 }
 
-.my-profile-facts {
+.my-profile-rows {
     display: grid;
     gap: 0.75rem;
-    margin: 1.25rem 0 0;
 }
 
-.my-profile-facts div {
-    padding: 0.9rem 1rem;
+.my-profile-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    align-items: stretch;
+    gap: 2rem;
+}
+
+.my-profile-fact {
+    display: grid;
+    align-content: center;
+    min-width: 0;
+    min-height: 4.3rem;
+    margin: 0;
+    padding: 0.65rem 0.9rem;
     border: 1px solid rgba(0, 56, 68, 0.07);
     border-radius: 0.8rem;
     background: #fff5e3;
 }
 
-.my-profile-facts dt {
+.my-profile-fact dt {
     margin-bottom: 0.3rem;
     color: var(--ink-muted);
     font-size: 0.75rem;
@@ -1587,26 +1763,20 @@ nav a.button:focus-visible {
     text-transform: uppercase;
 }
 
-.my-profile-facts dd {
+.my-profile-fact dd {
     margin: 0;
     color: var(--dark-teal);
     font-weight: 750;
     overflow-wrap: anywhere;
 }
 
-.my-profile-links {
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
-    margin-top: 1.85rem;
-}
-
 .my-profile-link {
     display: flex;
     min-width: 0;
+    min-height: 4.3rem;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.9rem;
+    padding: 0.5rem 0.85rem;
     border: 1px solid rgba(0, 56, 68, 0.08);
     border-radius: 0.85rem;
     background: #fff;
@@ -1623,9 +1793,9 @@ nav a.button:focus-visible {
 
 .my-profile-link-icon {
     display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
-    flex: 0 0 2.4rem;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
     place-items: center;
     border-radius: 0.7rem;
     background: #e1f1e9;
@@ -1642,7 +1812,7 @@ nav a.button:focus-visible {
 .my-profile-link > span:nth-child(2) {
     display: grid;
     min-width: 0;
-    gap: 0.2rem;
+    gap: 0.15rem;
 }
 
 .my-profile-link strong {
@@ -1659,6 +1829,7 @@ nav a.button:focus-visible {
     margin-left: auto;
     color: var(--stormy-teal);
 }
+/* End AI-Edited Frontend Only Styling: paired profile information and actions */
 
 @media (max-width: 680px) {
     .my-profile-hero {
@@ -1670,13 +1841,9 @@ nav a.button:focus-visible {
         padding-right: 0;
     }
 
-    .my-profile-content {
+    .my-profile-row {
         grid-template-columns: 1fr;
-        gap: 1.2rem;
-    }
-
-    .my-profile-links {
-        margin-top: 0;
+        gap: 0.55rem;
     }
 }
 

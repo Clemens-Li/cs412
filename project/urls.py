@@ -7,14 +7,17 @@ from .views import *
 urlpatterns = [
     path(r"", GroupListView.as_view(), name="group_list"),
     path("groups/<int:pk>/", GroupDetailView.as_view(), name="group"),
-    path("groups/invite/<uuid:invite_code>/", InviteGroupView.as_view(), name="group_invite"),
     path("groups/create/", CreateGroupView.as_view(), name="create_group"),
+    path("groups/<int:pk>/update/", UpdateGroupView.as_view(), name="update_group"),
     path("groups/<int:pk>/leave/", LeaveGroupView.as_view(), name="leave_group"),
+    path("groups/invite/<uuid:invite_code>/", InviteGroupView.as_view(), name="group_invite"),
     path("transactions/", TransactionListView.as_view(), name="transaction_list"),
     path("transactions/<int:pk>/", TransactionDetailView.as_view(), name="transaction"),
     path("transactions/create/", CreateTransactionView.as_view(), name="create_transaction"),
-    path("profile/", ProfileView.as_view(), name="profile"),
-    path("profile/delete", DeleteProfileView.as_view(), name="delete_profile"),
+    path("transactions/<int:pk>/update/", UpdateTransactionView.as_view(), name="update_transaction"),
+    path("profile/", ProfileDetailView.as_view(), name="profile"),
+    path("profile/update/", UpdateProfileView.as_view(), name="update_profile"),
+    path("profile/delete/", DeleteProfileView.as_view(), name="delete_profile"),
 
     # Authentication URLs
     path("signup/", SignUpView.as_view(template_name="project/signup.html"), name="signup"),
