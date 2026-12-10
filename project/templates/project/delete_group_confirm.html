@@ -1,0 +1,50 @@
+<!-- Clemens Li | cl750@bu.edu | Delete Group Confirmation Page -->
+{% extends "project/base.html" %}
+
+{% block content %}
+    <!-- AI-Edited Frontend-Only Styling: group deletion confirmation -->
+    <section class="auth-page delete-confirm-page">
+        <article
+            class="auth-panel delete-confirm-panel"
+            aria-labelledby="delete-group-title"
+            aria-describedby="delete-group-description"
+        >
+            <span class="auth-mark auth-mark-pink delete-confirm-mark" aria-hidden="true">!</span>
+            <p class="page-eyebrow">Group management</p>
+            <h1 class="page-title" id="delete-group-title">Delete this group?</h1>
+            <p class="page-description" id="delete-group-description">
+                You are about to permanently delete <strong>{{ object.name }}</strong> and remove all of its members.
+                This action cannot be undone.
+            </p>
+
+            <!-- AI-Edited Frontend-Only Styling: compact confirm and cancel controls -->
+            <div class="delete-confirm-actions">
+                <form method="post">
+                    {% csrf_token %}
+                    <button
+                        class="delete-confirm-icon delete-confirm-accept"
+                        type="submit"
+                        aria-label="Delete group"
+                        title="Delete group"
+                    >
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"></path>
+                        </svg>
+                    </button>
+                </form>
+                <a
+                    class="delete-confirm-icon delete-confirm-cancel"
+                    href="{% url 'group' object.pk %}"
+                    aria-label="Cancel and keep the group"
+                    title="Cancel and keep the group"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m6 6 12 12M18 6 6 18"></path>
+                    </svg>
+                </a>
+            </div>
+            <!-- End AI-Edited Frontend-Only Styling: compact confirm and cancel controls -->
+        </article>
+    </section>
+    <!-- End AI-Edited Frontend-Only Styling: group deletion confirmation -->
+{% endblock %}

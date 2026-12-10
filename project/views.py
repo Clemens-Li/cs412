@@ -109,7 +109,9 @@ class CreateGroupView(ProjectLoginRequiredMixin, CreateView):
 
     def form_valid(self, form):
         ''' Defines the response behavior for a valid form submission '''
-        group = form.save()
+        group = form.save(commit=False)
+        group.owner = self.request.user
+        group.save()
         Membership.objects.create(user=self.request.user, group=group) # Adds the current user to the new group
         return redirect("group", pk=group.pk) # after group creation, go back to user list
 
@@ -188,3 +190,12 @@ class UpdateTransactionView(ProjectLoginRequiredMixin, UpdateView):
         ''' Returns a query set of all Transactions the User can update '''
         return Transaction.objects.filter(user=self.request.user)
 
+class DeleteGroupView(ProjectLoginRequiredMixin, DeleteView):
+    ''' A view that allows a User to delete a Group that it owns '''
+    model = Group
+    template_name = "project/delete_group_confirm.html" # confirmation page
+    success_url = reverse_lazy("group_list") # go back to group lists after deleting group
+
+    def get_queryset(self):
+        ''' Returns only the Groups the User is allowed to delete '''
+        return Group.objects.filter(owner=self.request.user) # Only Groups with the current User as their owner

@@ -23,6 +23,7 @@ class Profile(models.Model):
 class Group(models.Model):
     ''' The data for a Group instance '''
     name = models.CharField(max_length=100, blank=False)
+    owner = models.ForeignKey(User, related_name="owned_groups", on_delete=models.PROTECT)
     join_date = models.DateTimeField(auto_now_add=True) # Avoid update per save
     budget_type = models.CharField(
         max_length=30,

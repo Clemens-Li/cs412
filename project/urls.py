@@ -10,6 +10,7 @@ urlpatterns = [
     path("groups/create/", CreateGroupView.as_view(), name="create_group"),
     path("groups/<int:pk>/update/", UpdateGroupView.as_view(), name="update_group"),
     path("groups/<int:pk>/leave/", LeaveGroupView.as_view(), name="leave_group"),
+    path("groups/<int:pk>/delete/", DeleteGroupView.as_view(), name="delete_group"),
     path("groups/invite/<uuid:invite_code>/", InviteGroupView.as_view(), name="group_invite"),
     path("transactions/", TransactionListView.as_view(), name="transaction_list"),
     path("transactions/<int:pk>/", TransactionDetailView.as_view(), name="transaction"),

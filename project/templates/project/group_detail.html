@@ -152,6 +152,11 @@
                             {{ transaction.date_purchased }}
                             <span class="meta-separator" aria-hidden="true">·</span>
                             {{ transaction.user.project_profile.display_name|default:transaction.user.username }}
+                            {% if transaction.user_id == user.id %}
+                                <!-- AI-Edited Frontend-Only Styling: identify the current user's group transactions -->
+                                <span class="transaction-mine-label">mine</span>
+                                <!-- End AI-Edited Frontend-Only Styling: identify the current user's group transactions -->
+                            {% endif %}
                         </span>
                     </div>
                     <div class="transaction-right">
@@ -178,11 +183,20 @@
         </section>
 
         <div class="leave-group-row">
-            <p>Leaving removes you from this group.</p>
-            <form method="post" action="{% url 'leave_group' group.pk %}" onsubmit="return confirm('Leave this group?')">
-                {% csrf_token %}
-                <button type="submit" class="button button-danger">Leave group</button>
-            </form>
+            <!-- AI-Edited Frontend-Only Styling: show the group delete action only to its owner -->
+            {% if user.id == group.owner_id %}
+                <p>You own this group. Deleting it permanently removes the group and its memberships.</p>
+                <a class="group-action-button" href="{% url 'delete_group' group.pk %}">
+                    Delete group
+                </a>
+            {% else %}
+                <p>Leaving removes you from this group.</p>
+                <form method="post" action="{% url 'leave_group' group.pk %}" onsubmit="return confirm('Leave this group?')">
+                    {% csrf_token %}
+                    <button type="submit" class="group-action-button">Leave group</button>
+                </form>
+            {% endif %}
+            <!-- End AI-Edited Frontend-Only Styling: show the group delete action only to its owner -->
         </div>
     </div>
     <!-- End AI-Edited Frontend-Only Styling: group detail presentation -->
